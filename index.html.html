@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>අද්විතීය අංක / Unique Number</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #a5d6a7, #c8e6c9, #e8f5e9);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 450px;
+      background: #ffffffcc;
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 15px;
+      color: #1b5e20;
+      margin-bottom: 15px;
+    }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      font-size: 17px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #81c784;
+      outline: none;
+    }
+    input:focus {
+      border-color: #2e7d32;
+      box-shadow: 0 0 5px #66bb6a;
+    }
+    button {
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #1b5e20;
+    }
+    #numberDisplay {
+      display: none;
+      background: #e8f5e9;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+      animation: fadeIn 0.6s;
+    }
+    #numberDisplay h2 {
+      color: #1b5e20;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    #details {
+      color: #33691e;
+      font-size: 16px;
+      white-space: pre-line;
+    }
+    #downloadImageBtn {
+      background: #2e7d32;
+      margin-top: 15px;
+    }
+    #downloadImageBtn:hover {
+      background: #1b5e20;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>අද්විතීය අංක ලබාගන්න<br><span style="font-size:14px;">(Get Your Unique Number)</span></h1>
+    <p>ඔබේ නම ඇතුළත් කර “අංකය ලබාගන්න” බොත්තම ඔබන්න.<br>(Enter your name and click “Get Number”)</p>
+
+    <input type="text" id="name" placeholder="ඔබේ නම (Your Name)">
+    <button onclick="getNumber()">අංකය ලබාගන්න (Get Number)</button>
+
+    <div id="numberDisplay">
+      <h2 id="num"></h2>
+      <p id="details"></p>
+      <button id="downloadImageBtn" onclick="downloadImage()">🖼️ සුරැකීම (Save as Image)</button>
+    </div>
+  </div>
+
+  <script>
+    const numbers = Array.from({length: 5000}, (_, i) => i + 1);
+    const assigned = {};
+
+    function getNumber() {
+      const name = document.getElementById('name').value.trim();
+      if (!name) {
+        alert('කරුණාකර නම ඇතුල් කරන්න (Please enter your name)');
+        return;
+      }
+
+      if (assigned[name]) {
+        alert(`${name} ඔබට දැනටමත් අංකයක් ලබාදී ඇත (You already received number: ${assigned[name].num})`);
+        return;
+      }
+
+      if (numbers.length === 0) {
+        alert('සියලු අංක ලබාදී ඇත (All numbers assigned)');
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * numbers.length);
+      const num = numbers.splice(randomIndex, 1)[0];
+      const time = new Date().toLocaleString();
+
+      assigned[name] = { num, time };
+
+      const numberDisplay = document.getElementById('numberDisplay');
+      numberDisplay.style.display = 'block';
+      document.getElementById('num').innerText = `🍃 අංකය (Number): ${num}`;
+      document.getElementById('details').innerText = `👤 නම (Name): ${name}\n🕒 වෙලාව (Time): ${time}`;
+    }
+
+    function downloadImage() {
+      const numberSection = document.getElementById('numberDisplay');
+      html2canvas(numberSection).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'Unique_Number.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
